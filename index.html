@@ -475,6 +475,8 @@ button:disabled { opacity:.6; cursor:wait; }
 
 .headline-inline{font-weight:700;color:#14532d}
 
+.auto-conclusion { margin:6px 0 0; padding:8px 10px; border-left:4px solid #2e7d4f; background:#eef7f0; color:#173d28; font-size:13px; font-weight:600; line-height:1.55; border-radius:4px; }
+
 </style>
   
   
@@ -489,7 +491,7 @@ button:disabled { opacity:.6; cursor:wait; }
   <header class="topbar">
     <div class="top-inner">
       <a href="#" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOTIgNjQiIHdpZHRoPSIyOTIiIGhlaWdodD0iNjQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i5bu656+J5p2h5L6L6Kq/5p+744GP44KTIj4KICA8IS0tIOaOoeeUqOahiEHjgIzmlbflnLDjg6vjg7zjg5rjgI0rIOODr+ODvOODieODnuODvOOCr+OAggogICAgICAg5paH5a2X44Gv44K344K544OG44Og44OV44Kp44Oz44OI5oyH5a6a77yI5aSW6YOo44OV44Kp44Oz44OI5LiN5L2/55So77yJ44CC5Y2w5Yi35YWl56i/44O755yL5p2/562J44Gn5a2X5b2i44KS5Zu65a6a44GX44Gf44GE5aC05ZCI44GvIElsbHVzdHJhdG9yL0ZpZ21hIOOBp+OCouOCpuODiOODqeOCpOODs+WMluOBmeOCi+OBk+OBqOOAgiAtLT4KICA8ZyBjb2xvcj0iIzFGNEE2QiI+CiAgICA8cGF0aCBkPSJNOSAxMiBMMzkgOCBMNDUgMzggTDEyIDQzIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik00NS41IDM5LjUgTDU1IDUyIiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xNy41IDI2LjUgTDI0IDMyLjUgTDM1LjUgMTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNEMzlBMkMiLz4KICA8L2c+CiAgPHRleHQgeD0iNzIiIHk9IjM2IiBmb250LWZhbWlseT0iSGlyYWdpbm8gU2FucywgSGlyYWdpbm8gS2FrdSBHb3RoaWMgUHJvTiwgWXUgR290aGljIFVJLCBZdSBHb3RoaWMsIE1laXJ5bywgTm90byBTYW5zIEpQLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMUUyMzI4IiBsZXR0ZXItc3BhY2luZz0iMC41Ij7lu7rnr4nmnaHkvovoqr/mn7s8dHNwYW4gZmlsbD0iIzFGNEE2QiIgZm9udC13ZWlnaHQ9IjYwMCI+44GP44KTPC90c3Bhbj48L3RleHQ+CiAgPHRleHQgeD0iNzMiIHk9IjU0IiBmb250LWZhbWlseT0iSGlyYWdpbm8gU2FucywgSGlyYWdpbm8gS2FrdSBHb3RoaWMgUHJvTiwgWXUgR290aGljIFVJLCBZdSBHb3RoaWMsIE1laXJ5bywgTm90byBTYW5zIEpQLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM1QjYzNkIiIGxldHRlci1zcGFjaW5nPSIyLjIiPuaVt+WcsOOBruadoeS+i+iqv+afu+OCouOCt+OCueOCv+ODs+ODiDwvdGV4dD4KPC9zdmc+Cg==" alt="建築条例調査くん" height="44"></a>
-      <div class="header-right"><img class="header-mascot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMjIiIGZpbGw9IiNlMGYxZTciLz48cGF0aCBkPSJNMTcgMTkgNDggMTQgNTUgNDcgMjEgNTJaIiBmaWxsPSIjZmZmZGYzIiBzdHJva2U9IiMxZjRhNmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NCA0OCA2NyA2NCIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzEiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMjkiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxwYXRoIGQ9Ik0zMCAzOXE2IDYgMTItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTUxIDIzIDUgNCA5LTExIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2FlNDUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2Y2YjdhMyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmNmI3YTMiLz48L3N2Zz4K" alt="" width="42" height="42"><span class="area-label">東京都・大田区版</span><span class="version">v1.4.0</span></div>
+      <div class="header-right"><img class="header-mascot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMjIiIGZpbGw9IiNlMGYxZTciLz48cGF0aCBkPSJNMTcgMTkgNDggMTQgNTUgNDcgMjEgNTJaIiBmaWxsPSIjZmZmZGYzIiBzdHJva2U9IiMxZjRhNmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NCA0OCA2NyA2NCIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzEiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMjkiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxwYXRoIGQ9Ik0zMCAzOXE2IDYgMTItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTUxIDIzIDUgNCA5LTExIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2FlNDUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2Y2YjdhMyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmNmI3YTMiLz48L3N2Zz4K" alt="" width="42" height="42"><span class="area-label">東京都・大田区版</span><span class="version">v1.4.1</span></div>
     </div>
   </header>
   <main class="workspace">
@@ -596,7 +598,7 @@ button:disabled { opacity:.6; cursor:wait; }
       <div><h2>調査シートを出力</h2><p class="muted">案件データ、判定結果、役所との確認記録、申請・届出とスケジュールを保存できます。この公開版は自動保存しません。入力はこの画面を開いている間だけ保持され、閉じる・再読み込みすると消えます。作業の区切りごとにJSON保存し、続きはJSON読込で再開してください。</p><p id="export-status" class="muted" role="status"></p></div>
       <div class="actions"><button id="csv" class="button">CSV ダウンロード</button><button id="json" class="button">JSON 保存</button><button id="import" class="button">JSON 読込</button><input type="file" id="file" hidden><button id="print" class="button primary">要約版 印刷 / PDF 保存</button></div><p class="hint">提出用PDFでは印刷設定の「ヘッダーとフッター」をオフにすると、URLやファイルパス等を非表示にできます。</p>
     </section>
-    <footer><p>本ツールは企画段階の検討補助です。最終判断は関係法令の原文確認と行政窓口への確認によります。</p><p>建築条例調査くん v1.4.0　|　規則データ v1.4.0</p></footer>
+    <footer><p>本ツールは企画段階の検討補助です。最終判断は関係法令の原文確認と行政窓口への確認によります。</p><p>建築条例調査くん v1.4.1　|　規則データ v1.4.1</p></footer>
     <a id="mini-summary" class="mini-summary no-print" href="#results"><span id="mini-summary-text">概算結果を見る</span><span aria-hidden="true"> ↑</span></a>
   </main>
 <script>
@@ -998,7 +1000,7 @@ button:disabled { opacity:.6; cursor:wait; }
       }
     }
   ].map(rule => ({
-    version:'1.4.0', checked:rule.url ? (['green','parking','landscape','access','development','fill','district','fire','soil','heritage','cityplan-facility','aviation'].includes(rule.id)?verified:date) : '', thresholds:'閾値要確認', naAllowed:false,
+    version:'1.4.1', checked:rule.url ? (['green','parking','landscape','access','development','fill','district','fire','soil','heritage','cityplan-facility','aviation'].includes(rule.id)?verified:date) : '', thresholds:'閾値要確認', naAllowed:false,
     evaluate:p=>result(unknown,'用途 '+shown(p.use)+'／敷地 '+shown(p.site,'㎡')+'／延床 '+shown(p.floorArea,'㎡')+'。閾値要確認。'),
     ...rule,
     scope: ['neighbors','green','bicycle','landscape','development','district'].includes(rule.id) ? 'ota' : ['parking','access','tokyo-safety'].includes(rule.id) ? 'tokyo' : 'national',
@@ -1178,7 +1180,62 @@ button:disabled { opacity:.6; cursor:wait; }
     const statusOrder = {'要確認':0,'条件で変わる':1,'対象外の可能性（要確認）':2,'該当':3};
     return items.sort((a,b)=>Number(Boolean(b.urgent))-Number(Boolean(a.urgent)) || a.priority.localeCompare(b.priority) || (statusOrder[a.status]??3)-(statusOrder[b.status]??3));
   }
-  const api = {calculate,useDecision,evaluate,evaluateForLocation,confirmations,roadStatus,UNIT_ERROR,unitError,designationIds,designationOptions,designationStatus,designationText,answerCategories,hasAnswer,isResolved,confirmationSummary};
+
+  // 補足条件欄の自動結論。05判定（results）と同じ status を使い、欄ごとに結論＋根拠を表示する。
+  function extraConclusions(p, results) {
+    p = p || {};
+    const byId = id => (results || []).find(r => r.id === id) || {};
+    const n = number;
+    const site=n(p.site), dev=n(p.devArea), effDev=dev!==null?dev:site;
+    const h=n(p.height), fa=n(p.floorArea), demo=n(p.demoArea), soil=n(p.soilArea);
+    const st = (id, fallback) => byId(id).status || fallback;
+    const c = {};
+    c.work = p.work ? '入力済み：'+p.work+'として判定中' : '自動前提：新築として判定中（増築・用途変更の場合は選択で再判定）';
+    c.owner = p.owner ? '入力済み：'+p.owner+'として判定中' : '自動前提：民間として判定中（公共の場合は選択で再判定）';
+    c.units = p.units ? '入力済み：'+p.units+'戸（15戸基準で判定中）'
+      : p.use==='共同住宅' ? '自動結論：戸数未入力のため15戸基準（まちづくり・緑化）は未判定。戸数を入れると即確定'
+      : '自動結論：'+(p.use||'計画用途')+'は住戸数基準の対象外（共同住宅の場合のみ入力）';
+    c.eaves = p.eaves ? '入力済み：軒高'+p.eaves+'mで中高層・日影を判定中（'+st('neighbors','')+'／'+st('shadow','')+'）'
+      : h!==null ? '自動結論：軒高≦最高高さ'+h+'mとして中高層・日影は「'+st('neighbors','条件で変わる')+'／'+st('shadow','条件で変わる')+'」。軒高を入れると確定'
+      : '自動結論：最高高さを入れると中高層・日影を自動判定';
+    const devStatus=st('development','要確認');
+    c.development = '自動判定：'+devStatus+(effDev!==null?'（開発区域'+effDev+'㎡'+(devStatus==='非該当'?'＜500㎡・規模基準未満':effDev>=500?'≧500㎡':'')+'）':'（敷地面積を入れると500㎡基準で即判定）')+(p.development?'／入力：'+p.development:'');
+    c.devArea = dev!==null ? '自動判定：開発許可は「'+devStatus+'」（開発区域'+dev+'㎡、500㎡基準）'
+      : site!==null ? '自動判定：敷地'+site+'㎡を開発区域として代用し開発許可は「'+devStatus+'」（500㎡基準）。一体開発なら上書き'
+      : '自動結論：敷地面積を入れると自動反映し500㎡基準で即判定';
+    const asb=st('asbestos','条件で変わる');
+    c.demolition = p.demolition ? '入力済み：解体・改修「'+p.demolition+'」→石綿は「'+asb+'」'
+      : demo!==null&&demo>0 ? '自動判定：解体床面積'+demo+'㎡から解体ありと判定→石綿事前調査「'+asb+'」'+(demo<80?'（80㎡未満：報告・リサイクル届出は対象外目安）':'（80㎡以上：結果報告・リサイクル届出も対象）')
+      : '自動前提：解体なし前提で石綿は非該当（解体・改修がある場合は床面積を入力→即判定）';
+    c.demoArea = demo!==null ? '自動判定：解体'+demo+'㎡→石綿「'+asb+'」'+(demo>0&&demo<80?'・報告/リサイクル対象外目安':demo>=80?'・報告/リサイクル対象':'')
+      : '自動前提：解体なし前提で非該当（ある場合は床面積入力で80㎡基準を即判定）';
+    const land=st('landscape','要確認');
+    c.landscapeArea = '自動判定：景観は「'+land+'」'+(h!==null&&fa!==null?'（高さ'+h+'m・延床'+fa+'㎡、基準15m/2,000㎡）':'（高さ・延床を入れると15m/2,000㎡基準で即判定）')+(p.landscapeArea?'／入力：'+p.landscapeArea:'。基準到達時のみ区分照合が必要');
+    const fill=st('fill','要確認');
+    c.fillWork = p.fillWork ? '入力済み：切盛土等「'+p.fillWork+'」→盛土規制は「'+fill+'」'
+      : '自動結論：盛土規制は「'+fill+'」。切盛土・堆積・擁壁除却がなければ「なし」選択で対象外候補に確定。照合先：大田区盛土規制・造成許可窓口（区域図→切盛高さ/面積の順）';
+    const dist=st('district','要確認');
+    c.districtCheck = p.districtCheck ? '入力済み：「'+p.districtCheck+'」→地区計画等は「'+dist+'」'
+      : '自動結論：地区計画等は「'+dist+'」（区域内なら建築制限・届出が該当）。照合先：まちマップおおた地区計画図→大田区都市計画・地区計画窓口';
+    const her=st('heritage','要確認');
+    c.heritageCheck = p.heritageCheck ? '入力済み：「'+p.heritageCheck+'」→埋蔵文化財は「'+her+'」'
+      : '自動結論：埋蔵文化財は「'+her+'」（包蔵地内なら届出・試掘が該当）。照合先：大田区遺跡地図→教育委員会文化財窓口へ照会';
+    const fac=st('cityplan-facility','要確認');
+    c.facilityCheck = p.facilityCheck ? '入力済み：「'+p.facilityCheck+'」→都市計画施設は「'+fac+'」'
+      : '自動結論：都市計画施設は「'+fac+'」（区域内なら法53条許可が該当）。照合先：まちマップおおた→大田区都市計画窓口';
+    const av=st('aviation','要確認'), lim=n(p.aviationLimit);
+    c.aviationLimit = lim!==null&&h!==null ? '自動判定：航空法は「'+av+'」（許容'+lim+'m／計画'+h+'m）'
+      : '自動結論：航空法は「'+av+'」。照合先：東京航空局（羽田）へ敷地座標で照会→許容高さを入れると超過判定は自動'+(h!==null?'（計画高さ'+h+'m）':'');
+    const soilSt=st('soil','要確認');
+    c.soilArea = soil!==null ? '自動判定：土壌は「'+soilSt+'」（形質変更'+soil+'㎡、基準900/3,000㎡）'
+      : site!==null&&site<900 ? '自動判定：土壌は「'+soilSt+'」（敷地'+site+'㎡＜900㎡のため形質変更も届出規模未満。指定区域内かは照合）'
+      : '自動結論：土壌は「'+soilSt+'」。形質変更面積を入れると900/3,000㎡基準で即判定';
+    c.soilHistory = p.soilHistory ? '入力済み：「'+p.soilHistory+'」→土壌は「'+soilSt+'」'
+      : site!==null&&site<900 ? '自動判定：敷地'+site+'㎡＜900㎡のため履歴の有無にかかわらず届出規模未満（対象外候補）'
+      : '自動結論：土壌は「'+soilSt+'」。工場等履歴ありは900㎡、なしは3,000㎡が届出基準。照合先：地歴資料→大田区環境保全窓口';
+    return c;
+  }
+  const api = {extraConclusions,calculate,useDecision,evaluate,evaluateForLocation,confirmations,roadStatus,UNIT_ERROR,unitError,designationIds,designationOptions,designationStatus,designationText,answerCategories,hasAnswer,isResolved,confirmationSummary};
   if (typeof module !== 'undefined') module.exports = api;
   else root.SurveyLogic = api;
 })(globalThis);
@@ -2331,8 +2388,8 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
 <script>
 'use strict';
 (() => {
-  const { calculate, useDecision, evaluateForLocation, confirmations, UNIT_ERROR, unitError, designationIds, designationOptions, designationStatus, designationText, answerCategories, hasAnswer, isResolved, confirmationSummary } = SurveyLogic;
-  const VERSION = '1.4.0';
+  const { extraConclusions, calculate, useDecision, evaluateForLocation, confirmations, UNIT_ERROR, unitError, designationIds, designationOptions, designationStatus, designationText, answerCategories, hasAnswer, isResolved, confirmationSummary } = SurveyLogic;
+  const VERSION = '1.4.1';
   const byId = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const textField = (id, label, hint, wide = false) => ({id,label,hint,wide,type:'text'});
@@ -2497,18 +2554,18 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
     const id = esc(field.id);
     let control;
     if (field.type === 'select') {
-      control = '<select id="'+id+'" name="'+id+'" aria-describedby="hint-'+id+'"><option value="">不明</option>'+field.options.map(o=>'<option value="'+esc(o)+'">'+esc(o)+'</option>').join('')+'</select>';
+      control = '<select id="'+id+'" name="'+id+'" aria-describedby="hint-'+id+'"><option value="">'+(extra.includes(field)?'自動判定（下に結論表示）':'未選択')+'</option>'+field.options.map(o=>'<option value="'+esc(o)+'">'+esc(o)+'</option>').join('')+'</select>';
     } else {
       const unit = field.unit ? '<span class="unit">'+esc(field.unit)+'</span>' : '';
       const attrs = field.type === 'number' ? ' min="0" step="'+field.step+'" inputmode="'+(field.step === '1' ? 'numeric' : 'decimal')+'"'+(field.max !== undefined ? ' max="'+field.max+'"' : '') : '';
-      control = '<div class="input-shell '+(field.unit ? 'has-unit' : '')+'"><input type="'+field.type+'" id="'+id+'" name="'+id+'" autocomplete="off" aria-describedby="hint-'+id+'" placeholder="不明"'+attrs+'>'+unit+'</div>';
+      control = '<div class="input-shell '+(field.unit ? 'has-unit' : '')+'"><input type="'+field.type+'" id="'+id+'" name="'+id+'" autocomplete="off" aria-describedby="hint-'+id+'" placeholder="'+(extra.includes(field)?'自動判定（下に結論表示）':'未入力')+'"'+attrs+'>'+unit+'</div>';
     }
     if (designationIds.includes(field.id)) {
       const options = designationOptions.map(o=>'<option value="'+esc(o)+'">'+esc(o==='情報なし・未取得'?'情報なし・未取得（要確認）':o==='指定あり'?'指定あり（値を入力）':o)+'</option>').join('');
       control = control.replace('autocomplete="off"','autocomplete="off" aria-label="'+esc(field.label)+'の指定値"');
       control = '<select id="state-'+id+'" aria-label="'+esc(field.label)+'の指定状態">'+options+'</select><div id="value-'+id+'" class="designation-value">'+control+'</div><p class="hint" id="designation-'+id+'"></p>';
     }
-    return '<div class="field '+(field.wide?'wide':'')+'"><label for="'+(designationIds.includes(field.id)?'state-':'')+id+'">'+esc(field.label)+((planning.includes(field)||roadBadgeFields.includes(field.id)||autoBadgeFields.includes(field.id))?'<span class="field-origin" id="origin-'+id+'"></span>':'')+'</label>'+control+'<p class="field-error" id="error-'+id+'" role="alert" hidden></p><p class="hint" id="hint-'+id+'">'+esc(field.hint)+'</p></div>';
+    return '<div class="field '+(field.wide?'wide':'')+'"><label for="'+(designationIds.includes(field.id)?'state-':'')+id+'">'+esc(field.label)+((planning.includes(field)||roadBadgeFields.includes(field.id)||autoBadgeFields.includes(field.id))?'<span class="field-origin" id="origin-'+id+'"></span>':'')+'</label>'+control+'<p class="field-error" id="error-'+id+'" role="alert" hidden></p>'+(extra.includes(field)?'<p class="auto-conclusion" id="conclusion-'+id+'" role="status"></p>':'')+'<p class="hint" id="hint-'+id+'">'+esc(field.hint)+'</p></div>';
   }
   for (const [id, fields] of [['project-fields',project],['extra-fields',extra],['parking-fields',parkingFields],['planning-fields',planning]]) {
     byId(id).innerHTML = fields.map(fieldHTML).join('');
@@ -2712,6 +2769,8 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
     set('landscapeArea',autoOf('landscape')?'自動判定中':'',autoOf('landscape'));
     const labels={development:'開発許可',asbestos:'解体（石綿・リサイクル）',landscape:'景観届出',green:'緑化計画',neighbors:'中高層紛争予防'};
     const autos=currentResults.filter(r=>r.auto&&labels[r.id]).map(r=>labels[r.id]+'：'+r.status);
+    const conclusions=extraConclusions(p,currentResults);
+    for(const f of extra){const cel=byId('conclusion-'+f.id);if(cel)cel.textContent=conclusions[f.id]||'';}
     const el=byId('extra-auto');
     if(el) el.textContent=autos.length?'自動判定中：'+autos.join('／')+'。面積・高さ等の入力から判定しています。手入力で上書きできます。':'';
   }
