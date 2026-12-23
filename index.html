@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f6f2">
+  <meta name="theme-color" content="#F5F7F9">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -583,6 +583,54 @@ img, iframe, table { max-width: 100%; }
 .fullscreen-guide button:active { transform: scale(.94); }
 @media print { .fullscreen-guide { display: none !important; } }
 
+/* ===== v1.9.0 Dot統合修正（第2段階デザイン） ===== */
+@media screen {
+  :root { background:#F5F7F9; --green:#1F4E79; --line:#D5DBE1; --muted:#52606D; --paper:#FFFFFF; color:#1F2933; font-size:16px; }
+  body { background:#F5F7F9; color:#1F2933; line-height:1.7; }
+  .topbar { background:#FFFFFF; }
+  .panel { background:#FFFFFF; border:1px solid #D5DBE1; border-radius:8px; box-shadow:none; }
+  h2 { font-size:22px; }
+  .lead,.muted,.hint,.note,.meta { color:#52606D; font-size:14px; }
+  .metric-value { font-size:28px; }
+  .button,.input-shell input,.field select,.field textarea { min-height:44px; border-radius:8px; box-shadow:none; }
+  .button { color:#1F4E79; border-color:#D5DBE1; background:#FFFFFF; }
+  .button.primary { background:#1F4E79; border-color:#1F4E79; color:#fff; }
+  .button:hover { background:#E8EFFD; }
+  .button.primary:hover { background:#173A5C; }
+  a { color:#1F4E79; }
+  .section-num { background:#E8EFFD; color:#1F4E79; }
+  .toolbar nav a[aria-current="location"] { background:#1F4E79; }
+  .mini-summary { background:#1F4E79; }
+  .rail button { color:#1F4E79; }
+  .rail button.rail-active,.rail button:active { background:#1F4E79; }
+  .address-tools,.mascot-note,.calc-primary,.parking-preview,.question,.fullscreen-guide { background:#F5F7F9; border-color:#D5DBE1; color:#1F2933; }
+  .auto-conclusion { border-left-color:#1F4E79; background:#E8EFFD; color:#1F2933; }
+  .headline,.headline-inline { color:#1F2933; }
+  /* 判定ラベル6種（赤・黄・紫は判定専用、判定に緑なし） */
+  .badge.hit { background:#E8EFFD; color:#1D4ED8; border:1px solid #1D4ED8; border-left:4px solid #1D4ED8; }
+  .badge.clear { background:#F3F4F6; color:#4B5563; border:1px solid #D5DBE1; }
+  .badge.condition { background:#FEF3C7; color:#92400E; border:1px solid #92400E; }
+  .badge.possible { background:#FFFFFF; color:#52606D; border:1px dashed #52606D; }
+  .badge.review { background:#F3E8FF; color:#6D28D9; border:1px solid #6D28D9; }
+  .badge.danger { background:#B91C1C; color:#FFFFFF; border:1px solid #B91C1C; }
+  .badge.undetermined { background:#FFFFFF; color:#52606D; border:1px dotted #52606D; }
+  .diff.over,.diff.danger { background:#B91C1C; color:#fff; }
+  .diff.review { background:#F3E8FF; color:#6D28D9; }
+  .diff.ok { background:#F3F4F6; color:#1F2933; }
+  #save-status.unsaved { color:#B91C1C; font-weight:700; }
+  .coverage-status { padding:10px 12px; border:1px solid #D5DBE1; border-radius:8px; background:#F5F7F9; font-weight:650; }
+  .autosave-label { display:inline-flex; align-items:center; gap:6px; min-height:44px; }
+  .autosave-label input { width:20px; height:20px; accent-color:#1F4E79; }
+  .disclaimer-details summary { min-height:44px; color:#1F4E79; }
+  .workspace,.top-inner { padding-left:max(18px,env(safe-area-inset-left)); padding-right:max(18px,env(safe-area-inset-right)); }
+}
+/* 画面幅配置: 699以下1列 / 700-1023 2列 / 1024以上3列相当（目次+本文+要約） */
+@media screen and (max-width:699px){ .layout{grid-template-columns:1fr} .fields{grid-template-columns:1fr} }
+@media screen and (min-width:700px) and (max-width:1023px){ .layout{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr)} }
+@media screen and (min-width:1024px){ .layout{grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr)} .toolbar{position:sticky;top:0;z-index:15;background:#F5F7F9} }
+@media screen and (max-height:500px){ .mini-summary{min-height:44px;padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom));font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} }
+@media screen and (max-width:699px){ table,.rule-table{min-width:0} }
+
 </style>
   
   
@@ -597,15 +645,15 @@ img, iframe, table { max-width: 100%; }
   <header class="topbar">
     <div class="top-inner">
       <a href="#" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOTIgNjQiIHdpZHRoPSIyOTIiIGhlaWdodD0iNjQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i5bu656+J5p2h5L6L6Kq/5p+744GP44KTIj4KICA8IS0tIOaOoeeUqOahiEHjgIzmlbflnLDjg6vjg7zjg5rjgI0rIOODr+ODvOODieODnuODvOOCr+OAggogICAgICAg5paH5a2X44Gv44K344K544OG44Og44OV44Kp44Oz44OI5oyH5a6a77yI5aSW6YOo44OV44Kp44Oz44OI5LiN5L2/55So77yJ44CC5Y2w5Yi35YWl56i/44O755yL5p2/562J44Gn5a2X5b2i44KS5Zu65a6a44GX44Gf44GE5aC05ZCI44GvIElsbHVzdHJhdG9yL0ZpZ21hIOOBp+OCouOCpuODiOODqeOCpOODs+WMluOBmeOCi+OBk+OBqOOAgiAtLT4KICA8ZyBjb2xvcj0iIzFGNEE2QiI+CiAgICA8cGF0aCBkPSJNOSAxMiBMMzkgOCBMNDUgMzggTDEyIDQzIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik00NS41IDM5LjUgTDU1IDUyIiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xNy41IDI2LjUgTDI0IDMyLjUgTDM1LjUgMTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNEMzlBMkMiLz4KICA8L2c+CiAgPHRleHQgeD0iNzIiIHk9IjM2IiBmb250LWZhbWlseT0iSGlyYWdpbm8gU2FucywgSGlyYWdpbm8gS2FrdSBHb3RoaWMgUHJvTiwgWXUgR290aGljIFVJLCBZdSBHb3RoaWMsIE1laXJ5bywgTm90byBTYW5zIEpQLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMUUyMzI4IiBsZXR0ZXItc3BhY2luZz0iMC41Ij7lu7rnr4nmnaHkvovoqr/mn7s8dHNwYW4gZmlsbD0iIzFGNEE2QiIgZm9udC13ZWlnaHQ9IjYwMCI+44GP44KTPC90c3Bhbj48L3RleHQ+CiAgPHRleHQgeD0iNzMiIHk9IjU0IiBmb250LWZhbWlseT0iSGlyYWdpbm8gU2FucywgSGlyYWdpbm8gS2FrdSBHb3RoaWMgUHJvTiwgWXUgR290aGljIFVJLCBZdSBHb3RoaWMsIE1laXJ5bywgTm90byBTYW5zIEpQLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM1QjYzNkIiIGxldHRlci1zcGFjaW5nPSIyLjIiPuaVt+WcsOOBruadoeS+i+iqv+afu+OCouOCt+OCueOCv+ODs+ODiDwvdGV4dD4KPC9zdmc+Cg==" alt="建築条例調査くん" height="44"></a>
-      <div class="header-right"><img class="header-mascot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMjIiIGZpbGw9IiNlMGYxZTciLz48cGF0aCBkPSJNMTcgMTkgNDggMTQgNTUgNDcgMjEgNTJaIiBmaWxsPSIjZmZmZGYzIiBzdHJva2U9IiMxZjRhNmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NCA0OCA2NyA2NCIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzEiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMjkiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxwYXRoIGQ9Ik0zMCAzOXE2IDYgMTItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTUxIDIzIDUgNCA5LTExIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2FlNDUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2Y2YjdhMyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmNmI3YTMiLz48L3N2Zz4K" alt="" width="42" height="42"><span class="area-label">東京・神奈川・静岡・愛知GIS対応版</span><span class="version">v1.8.4</span></div>
+      <div class="header-right"><img class="header-mascot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMjIiIGZpbGw9IiNlMGYxZTciLz48cGF0aCBkPSJNMTcgMTkgNDggMTQgNTUgNDcgMjEgNTJaIiBmaWxsPSIjZmZmZGYzIiBzdHJva2U9IiMxZjRhNmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NCA0OCA2NyA2NCIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzEiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMjkiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxwYXRoIGQ9Ik0zMCAzOXE2IDYgMTItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTUxIDIzIDUgNCA5LTExIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2FlNDUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2Y2YjdhMyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmNmI3YTMiLz48L3N2Zz4K" alt="" width="42" height="42"><span class="area-label">東京・神奈川・静岡・愛知GIS対応版</span><span class="version">v1.9.0</span></div>
     </div>
   </header>
   <main class="workspace">
     <div class="page-intro">
       <div><p class="eyebrow">基本計画・ボリューム検討</p><h1>敷地の条例調査</h1><p class="lead">敷地と計画の条件を整理し、法規の概算と行政への確認事項をまとめます。</p></div>
-      <div class="actions no-print"><button id="sample" class="button">サンプル（架空）</button><button id="reset" class="button subtle">新規案件</button></div>
+      <div class="actions no-print"><button id="reset" class="button primary">新規案件</button><button id="sample" class="button subtle">サンプル（架空）</button></div>
     </div>
-    <p class="disclaimer">本ツールは企画段階の検討補助です。最終判断は関係法令の原文確認と行政窓口への確認によります。「非該当（入力値ベース）」も役所で確定したものではありません。</p>
+    <p class="disclaimer">企画段階の検討補助です。最終判断は原文と行政窓口で確認してください。</p><details class="disclaimer-details no-print"><summary>注意書きの詳細</summary><p class="disclaimer">本ツールは企画段階の検討補助です。最終判断は関係法令の原文確認と行政窓口への確認によります。「非該当（入力値ベース）」も役所で確定したものではありません。</p></details>
     <div id="fullscreen-guide" class="fullscreen-guide no-print" hidden>
       <p><strong>ホーム画面に追加すると全画面で使えます。</strong><br>Safariで開き、共有ボタン →「ホーム画面に追加」を選んでください。追加後はホーム画面のアイコンから、Duoを展開した全幅表示と右側の操作レールで使えます。</p>
       <button type="button" id="fullscreen-guide-close" aria-label="案内を閉じる">閉じる</button>
@@ -613,14 +661,14 @@ img, iframe, table { max-width: 100%; }
     <p id="load-warning" class="load-warning" role="alert" hidden></p>
     <div class="toolbar no-print">
       <nav aria-label="調査の流れ"><a href="#project">01 計画敷地概要</a><a href="#planning">02 都市計画情報</a><a href="#building">03 計画建物概要</a><a href="#checklist">04 関連法規・条例一覧</a><a href="#confirm">05 役所確認リスト</a><a href="#procedures">06 申請スケジュール</a></nav>
-      <span id="save-status" role="status">自動保存なし・JSON保存で保管</span>
+      <span id="save-status" role="status">保存済み</span><button id="json-top" class="button" type="button">JSON保存</button><label class="autosave-label"><input type="checkbox" id="autosave-toggle"> 端末内に自動保存</label><button id="autosave-delete" class="button subtle" type="button">自動保存データを削除</button>
     </div>
     <div id="print-meta" class="print-only"></div>
     <div class="layout">
       <div class="forms">
         <section class="panel" id="project">
           <div class="section-heading"><span class="section-num">01</span><div><h2>計画敷地概要</h2><p>所在地・敷地面積・接道・道路</p></div><span class="stamp" id="project-stamp"></span></div>
-          <div id="project-fields" class="fields"></div>
+          <p id="coverage-status" class="coverage-status" role="status">対応範囲：住所を確定すると表示します</p><div id="project-fields" class="fields"></div>
           <div id="address-tools" class="address-tools no-print">
             <button id="address-search" class="button primary" type="button">🔎 住所から自動取得</button>
             <p class="hint">ボタンを押したときだけ住所を国土地理院へ送信し、地図表示時に座標をGoogleへ送信します。位置確定後は座標を国土地理院（地理院タイル）とOpenStreetMap（Overpass API）へ送信して隣接道路を調べます（位置確定・再調査ボタンを押したときのみ）。</p>
@@ -630,7 +678,7 @@ img, iframe, table { max-width: 100%; }
           <section class="road-survey no-print" id="road-survey" aria-labelledby="road-survey-title">
             <div class="road-candidate-heading"><h3 id="road-survey-title">隣接道路の自動調査</h3><button id="road-retry" class="button" type="button" disabled>再調査</button></div>
             <p id="road-status" role="status" aria-live="polite">位置未確定です。</p>
-            <div class="road-priority note"><strong>道路情報の優先順位</strong>：①公式道路台帳・指定道路情報（所在地の区市町村公式GIS・道路台帳）で名称・現況幅員・法42条種別を確認　②国土地理院の幅員区分・道路分類（参考）　③OpenStreetMapの名称・種別（参考）。下の候補は②③の参考情報で、公式値ではありません。公式データはプログラム取得用のAPI・オープンデータが公開されていないため、リンク先で住所検索して確認してください。</div>
+            <details class="road-priority-details"><summary>詳細：道路情報の優先順位と外部リンク</summary><div class="road-priority note"><strong>道路情報の優先順位</strong>：①公式道路台帳・指定道路情報（所在地の区市町村公式GIS・道路台帳）で名称・現況幅員・法42条種別を確認　②国土地理院の幅員区分・道路分類（参考）　③OpenStreetMapの名称・種別（参考）。下の候補は②③の参考情報で、公式値ではありません。公式データはプログラム取得用のAPI・オープンデータが公開されていないため、リンク先で住所検索して確認してください。</div></details>
             <p id="road-official-note" class="hint" hidden></p><div id="road-official-links" class="map-links" hidden><a href="https://doro-map.city.ota.tokyo.jp/SWE.OTA.TOP/" target="_blank" rel="noopener noreferrer">① どうろマップおおた（道路台帳現況平面図・路線名）↗</a><a href="https://www2.wagmap.jp/ota/Portal" target="_blank" rel="noopener noreferrer">① まちマップおおた（指定道路情報・法42条種別）↗</a><button id="road-copy-address" class="button" type="button">住所をコピー（公式サイト検索用）</button></div>
             <p class="hint">住居表示の代表点が基準です。距離は道路中心線までの距離であり接道の証明ではありません。敷地境界からの距離ではありません。</p>
             <div id="road-candidates" class="road-candidates"></div>
@@ -654,7 +702,7 @@ img, iframe, table { max-width: 100%; }
           <div class="section-heading"><div><h3>ボリューム概算・斜線</h3><p>入力に連動して更新</p></div></div>
           <div id="road-guide" class="road-guide" hidden></div><div id="calculation"></div>
           <p class="note">容積率算入面積としての概算。道路係数の指定、セットバック、複数道路・区域、防火等の緩和、容積不算入、斜線・日影等は別途確認してください。</p>
-          <div class="calc-sources"><span class="source-link">容積率計算の出典URLは未確認です。関係法令を確認してください。</span>　<span class="source-link">角地等の取扱いは所在地の建築審査窓口で確認</span></div>
+          <div class="calc-sources"><span class="source-link">容積率計算の根拠：建築基準法第52条第2項（前面道路幅員による制限）。係数は特定行政庁の指定を確認してください。</span>　<span class="source-link">角地等の取扱いは所在地の建築審査窓口で確認</span></div>
         </section>
         <section class="panel" id="use-result">
           <div class="section-heading"><div><h3>用途の可否</h3><p>建築基準法の一般原則</p></div></div>
@@ -685,7 +733,7 @@ img, iframe, table { max-width: 100%; }
       <div class="section-heading"><span class="section-num">05</span><div><h2>役所確認リスト</h2><p>04で「役所確認リストに入れる」を選んだ要確認項目。確認ポイント・確認日・担当者名・回答を記録</p></div><span id="confirm-count" class="count-pill"></span></div>
       <p class="note">回答内容を記入し、回答区分を「回答済み」にすると回答記録済みになります。「保留」「要再確認」「区分未設定」は未確認件数に含まれます。回答で該当／非該当が確定した場合は「回答による判定確定」で選ぶと04の判定へ反映されます（要確認→確定）。該当項目の手続き・時期は引き続き確認してください。所在地・判定条件が変更された回答は再確認が必要となります。</p>
       <p id="print-counts" class="print-only note"></p>
-      <div class="confirm-filters no-print"><label><input type="checkbox" id="filter-pending"> 未確認のみ</label><label><input type="checkbox" id="filter-p0"> P0のみ</label></div>
+      <div class="confirm-filters no-print"><label><input type="checkbox" id="filter-pending"> 未確認のみ</label><label><input type="checkbox" id="filter-p0"> P0 計画前のみ</label></div>
       <p id="filter-empty" class="muted no-print" hidden>絞り込み条件に一致する項目はありません。</p>
       <div id="confirm-list" class="no-print"></div><div id="print-confirmations" class="print-only"></div>
     </section>
@@ -710,7 +758,7 @@ img, iframe, table { max-width: 100%; }
       <div id="schedule-list"></div>
     </section>
     <section class="panel export-panel no-print">
-      <div><h2>調査シートを出力</h2><p class="muted">案件データ、判定結果、役所との確認記録、申請・届出とスケジュールを保存できます。この公開版は自動保存しません。入力はこの画面を開いている間だけ保持され、閉じる・再読み込みすると消えます。作業の区切りごとにJSON保存し、続きはJSON読込で再開してください。</p><p id="export-status" class="muted" role="status"></p></div>
+      <div><h2>調査シートを出力</h2><p class="muted">案件データ、判定結果、役所との確認記録、申請・届出とスケジュールを保存できます。端末内自動保存は選択式です（初期設定オフ）。オフの間、入力はこの画面を開いている間だけ保持され、閉じる・再読み込みすると消えます。作業の区切りごとにJSON保存し、続きはJSON読込で再開してください。</p><p id="export-status" class="muted" role="status"></p></div>
       <div class="actions"><button id="csv" class="button">CSV ダウンロード</button><button id="json" class="button">JSON 保存</button><button id="import" class="button">JSON 読込</button><input type="file" id="file" hidden><button id="print" class="button primary">要約版 印刷 / PDF 保存</button></div><p class="hint">提出用PDFでは印刷設定の「ヘッダーとフッター」をオフにすると、URLやファイルパス等を非表示にできます。</p>
     </section>
     <section class="panel no-print" id="feedback">
@@ -720,7 +768,7 @@ img, iframe, table { max-width: 100%; }
       <div class="actions"><a id="feedback-mail" class="button primary" href="mailto:">メールで意見を送る</a><button id="feedback-copy" class="button" type="button">意見文をコピー</button></div>
       <details><summary>送信される文面を確認</summary><pre id="feedback-preview" class="feedback-preview"></pre></details>
     </section>
-    <footer><p>本ツールは企画段階の検討補助です。最終判断は関係法令の原文確認と行政窓口への確認によります。</p><p>建築条例調査くん v1.8.4　|　規則データ v1.8.4</p></footer>
+    <footer><p>本ツールは企画段階の検討補助です。最終判断は関係法令の原文確認と行政窓口への確認によります。</p><p>建築条例調査くん v1.9.0　|　規則データ v1.9.0</p></footer>
     <a id="mini-summary" class="mini-summary no-print" href="#results"><span id="mini-summary-text">概算結果を見る</span><span aria-hidden="true"> ↑</span></a>
     <nav class="rail no-print" aria-label="クイック操作">
       <button type="button" data-rail="#project" aria-label="01 計画敷地概要へ">01</button>
@@ -3272,8 +3320,8 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
 <script>
 'use strict';
 (() => {
-  const { parkingAllocation, parkingIds, extraConclusions, calculate, useDecision, evaluateForLocation, confirmations, UNIT_ERROR, unitError, designationIds, designationOptions, designationStatus, designationText, answerCategories, hasAnswer, isResolved, confirmationSummary, feedbackText, feedbackMailto, state4, applyVerdicts } = SurveyLogic;
-  const VERSION = '1.8.4';
+  const { municipality, parkingAllocation, parkingIds, extraConclusions, calculate, useDecision, evaluateForLocation, confirmations, UNIT_ERROR, unitError, designationIds, designationOptions, designationStatus, designationText, answerCategories, hasAnswer, isResolved, confirmationSummary, feedbackText, feedbackMailto, state4, applyVerdicts } = SurveyLogic;
+  const VERSION = '1.9.0';
   const byId = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const textField = (id, label, hint, wide = false) => ({id,label,hint,wide,type:'text'});
@@ -3427,12 +3475,23 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
     loadWarning = '初期データを読めませんでした。JSON保存があれば読み込んでください。';
     console.warn('初期案件の読み込みができませんでした。',error);
   }
+  try{
+    if(!window.__KIJO_INITIAL_STATE__ && localStorage.getItem(AUTOSAVE_PREF)==='on'){
+      const saved=localStorage.getItem(AUTOSAVE_KEY);
+      if(saved){const w=[];state=normalize(JSON.parse(saved),w);if(w.length)loadWarning='自動保存データの一部を読み込めませんでした：'+w.join('／')+'。';}
+    }
+  }catch(error){loadWarning='自動保存データを読めませんでした。JSON保存があれば読み込んでください。';}
   function hasInput() {
     return allFields.some(f=>Boolean(state.project[f.id])) || Object.keys(state.records).length > 0 || Object.keys(state.schedule.records).length > 0 || Boolean(state.schedule.start || state.schedule.confirmation || state.schedule.demolition || state.schedule.buffer);
   }
+  const AUTOSAVE_KEY='kijochosa-autosave-v1', AUTOSAVE_PREF='kijochosa-autosave-pref';
+  let autosaveOn=false;
+  try{autosaveOn=localStorage.getItem(AUTOSAVE_PREF)==='on';}catch{}
   function save() {
     dirty = hasInput();
-    byId('save-status').textContent = dirty ? '● 入力保持中（自動保存なし・JSON保存で保管）' : '自動保存なし・JSON保存で保管';
+    if(autosaveOn&&dirty){try{localStorage.setItem(AUTOSAVE_KEY,JSON.stringify(state));}catch{}}
+    byId('save-status').textContent = dirty ? (autosaveOn?'● 未保存（端末内に自動保存中）':'● 未保存') : '保存済み';
+    byId('save-status').classList?.toggle?.('unsaved',dirty);
   }
   window.addEventListener('beforeunload', event => {
     if (!dirty) return;
@@ -3464,6 +3523,7 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
   const statusClass = s => ({'該当':'hit','非該当':'clear','条件で変わる':'condition','要確認':'review','対象外の可能性（要確認）':'possible','未判定':'undetermined','原則可':'clear','不可':'danger','条件付き（規模制限等）':'condition','回答記録済み':'resolved'}[s] || 'review');
   const badgeLabel = s => ({'該当':'■ 該当','非該当':'✓ 非該当（入力値ベース）','条件で変わる':'▲ 条件で変わる','要確認':'？ 要確認','対象外の可能性（要確認）':'◇ 対象外の可能性（要確認）','未判定':'… 未判定（入力不足）','原則可':'✓ 原則可','不可':'⚠ 不可','条件付き（規模制限等）':'▲ 条件付き（規模制限等）','回答記録済み':'● 回答記録済み'}[s] || '？ '+s);
   const badge = s => '<span class="badge '+statusClass(s)+'">'+esc(badgeLabel(s))+'</span>';
+  const priorityLabel = p => ({P0:'P0 計画前',P1:'P1 設計時',P2:'P2 後続確認'}[p]||p);
   const fmt = (n,unit='') => n == null ? '要確認' : new Intl.NumberFormat('ja-JP',{maximumFractionDigits:2}).format(n)+(unit ? ' '+unit : '');
   const metric = (label,n) => '<div><p class="metric-label">'+label+'</p><div class="metric-value">'+fmt(n)+(n === null?'':'<small>㎡</small>')+'</div></div>';
   const row = (label,value) => '<div class="calc-row"><span>'+label+'</span><strong>'+esc(value)+'</strong></div>';
@@ -3497,7 +3557,7 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
       row('指定建ぺい率',p.bcr ? p.bcr+' %' : '要確認')+row('角地緩和（＋10ポイント）',corner)+
       row('指定容積率',p.far ? p.far+' %' : '要確認')+
       row('道路幅員制限 '+(result.coefficient === null ? '' : '（×'+result.coefficient+'・特定行政庁の別指定なしを前提）'),roadDisplay)+
-      row('道路種別・接道',road.label)+row('斜線制限（法56条）',currentResults.find(r=>r.id==='slope')?.headline||'用途地域入力で判定')+
+      (result.coefficient!==null&&Number(p.roadWidth)>0&&Number(p.roadWidth)<12?row('道路幅員容積率の計算式（法52条2項）',p.roadWidth+'m × '+result.coefficient+' = '+fmt(result.roadLimit,'%')+'（指定容積率と比較し小さい方を採用）'):Number(p.roadWidth)>=12?row('道路幅員容積率（法52条2項）','前面道路12m以上のため幅員制限なし'):row('道路幅員容積率（法52条2項）','幅員不明のため要確認（計算を確定しません）'))+row('道路種別・接道',road.label)+row('斜線制限（法56条）',currentResults.find(r=>r.id==='slope')?.headline||'用途地域入力で判定')+
       (result.setbackUsed ? row('計算に使う敷地面積',fmt(result.effectiveSite,'㎡')+'（セットバック後）') : result.setbackMissing ? row('計算に使う敷地面積','セットバック前の面積で概算（要確認）') : '')+
       row('適用容積率（概算）',fmt(result.effectiveFar,'%'))+
       row(result.plannedIsFarArea ? '容積対象床面積' : '計画延床面積（不算入を引く前）',result.planned !== null ? fmt(result.planned,'㎡') : '要確認')+
@@ -3510,9 +3570,9 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
   }
   const publicText = value => String(value ?? '').replace(/閾値要確認/g,'適用基準は未確認（要確認）').replace(/閾値は要出典確認/g,'適用基準の出典は未確認（要確認）').replace(/閾値・範囲は要出典確認/g,'適用基準・範囲の出典は未確認').replace(/要出典確認/g,'出典未確認');
   function source(rule) {
-    const link = rule.url ? '<a class="source-link" href="'+esc(rule.url)+'" target="_blank" rel="noopener noreferrer">公式資料 ↗</a><span class="print-only source-url">'+esc(rule.url)+'</span>' : 'URL 未確認';
+    const link = rule.url ? '<a class="source-link" href="'+esc(rule.url)+'" target="_blank" rel="noopener noreferrer">公式資料 ↗</a><span class="print-only source-url">'+esc(rule.url)+'</span>' : '出典未確認（公式URL未収録）';
     const area = {national:'全国法令',tokyo:'東京都の基準',ward:'区条例パック'}[rule.scope];
-    return '<div class="meta">'+esc(area)+'</div><div>'+esc(rule.basis)+'</div><div class="meta">'+originalSource(rule)+'</div><div class="meta">'+esc(publicText(rule.thresholds))+'</div><div class="meta">'+esc(rule.office)+'</div><div class="meta">'+link+' ｜ 確認日 '+esc(rule.checked || '未確認')+' ｜ v'+esc(rule.version)+'</div>';
+    return '<div class="meta">'+esc(area)+'</div><div>'+esc(rule.basis)+'</div><div class="meta">'+originalSource(rule)+'</div><div class="meta">'+esc(publicText(rule.thresholds))+'</div><div class="meta">'+esc(rule.office)+'</div><div class="meta">'+link+' ｜ 確認日 '+esc(rule.checked || '出典未確認')+' ｜ v'+esc(rule.version)+'</div>';
   }
   function originalSource(rule) {
     return '<a class="source-link" href="'+esc(rule.originalUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(publicText(rule.location))+' ↗</a><span class="print-only source-url">'+esc(rule.originalUrl)+'</span><span class="meta"> ｜ 原典・案内確認 '+esc(rule.originalChecked)+'</span>';
@@ -4002,7 +4062,7 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
     ];
     download('\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8','csv');
   });
-  byId('json').addEventListener('click',()=>{download(JSON.stringify({...state,exportedAt:new Date().toISOString(),rulesVersion:VERSION,snapshot:{roadSurvey:roadSummary(),roadSources:roadSourceText(),schedule:scheduleResult(),calculation:calculate(state.project),designations:Object.fromEntries(planning.filter(f=>designationIds.includes(f.id)).map(f=>[f.id,fieldValue(f)])),confirmationSummary:{possible:0,...confirmationSummary(confirmationItems(),state.records),nonApplicable:currentResults.filter(r=>r.status==='非該当').length},confirmations:confirmationItems().map(item=>({id:item.id,status:item.status,answerCategory:state.records[item.id]?.answerCategory||'',recordStatus:recordStatus(item),freshness:recordFreshness(item)})),gisAsOf:'2025-03-31',rulesChecked:UseMatrix.checked,use:currentUse,results:currentResults.map(r=>({id:r.id,name:r.name,status:r.status,reason:publicText(r.reason),basis:r.basis,url:r.url,location:publicText(r.location),originalUrl:r.originalUrl,originalChecked:r.originalChecked,checked:r.checked,version:r.version,decisionEvidence:r.decisionEvidence,parking:r.parking,slope:r.slope,amendmentUrl:r.amendmentUrl}))}},null,2),'application/json','json');dirty=false;byId('save-status').textContent='● JSON保存済み（自動保存なし）';});
+  byId('json').addEventListener('click',()=>{download(JSON.stringify({...state,exportedAt:new Date().toISOString(),rulesVersion:VERSION,snapshot:{roadSurvey:roadSummary(),roadSources:roadSourceText(),schedule:scheduleResult(),calculation:calculate(state.project),designations:Object.fromEntries(planning.filter(f=>designationIds.includes(f.id)).map(f=>[f.id,fieldValue(f)])),confirmationSummary:{possible:0,...confirmationSummary(confirmationItems(),state.records),nonApplicable:currentResults.filter(r=>r.status==='非該当').length},confirmations:confirmationItems().map(item=>({id:item.id,status:item.status,answerCategory:state.records[item.id]?.answerCategory||'',recordStatus:recordStatus(item),freshness:recordFreshness(item)})),gisAsOf:'2025-03-31',rulesChecked:UseMatrix.checked,use:currentUse,results:currentResults.map(r=>({id:r.id,name:r.name,status:r.status,reason:publicText(r.reason),basis:r.basis,url:r.url,location:publicText(r.location),originalUrl:r.originalUrl,originalChecked:r.originalChecked,checked:r.checked,version:r.version,decisionEvidence:r.decisionEvidence,parking:r.parking,slope:r.slope,amendmentUrl:r.amendmentUrl}))}},null,2),'application/json','json');dirty=false;byId('save-status').textContent='保存済み（JSON保存完了）';byId('save-status').classList?.remove?.('unsaved');});
   byId('import').addEventListener('click',()=>byId('file').click());
   byId('file').addEventListener('change',async event=>{
     const file=event.target.files[0];
@@ -4296,7 +4356,7 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
       byId('geo-candidates').hidden=false;
       byId('geo-status').textContent=options.length+'件の候補が見つかりました。位置を確認してください。';
       showMap();
-    } catch(error) {if(serial===searchSerial) byId('geo-status').textContent='住所検索に失敗しました。'+(error.name==='AbortError'?'通信がタイムアウトしました。':error.message)+' 手入力で続けられます。';}
+    } catch(error) {if(serial===searchSerial) byId('geo-status').textContent='取得失敗：住所検索に失敗しました（該当なしではありません）。'+(error.name==='AbortError'?'通信がタイムアウトしました。':error.message)+' 再試行するか、手入力で続けられます。';}
     finally {if(serial===searchSerial) byId('address-search').disabled=false;}
   });
   byId('geo-confirm').addEventListener('click',async()=>{
@@ -4331,7 +4391,7 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
       if(state.location && (state.location.title!==candidate.title || state.location.point.some((value,i)=>value!==candidate.point[i]))) clearLocationConditions();
       clearAuto();
       state.location={address:searchAddress,...candidate,warnings:['GISの取得に失敗しました。都市計画情報を手入力で確認してください。'],confirmedAt:new Date().toISOString()};
-      byId('geo-status').textContent='GISの取得に失敗しました。'+error.message+' 手入力で続けられます。HTTP(S)で開いているか確認してください。';
+      byId('geo-status').textContent='取得失敗：GISの取得に失敗しました（該当なしではありません）。'+error.message+' 再試行するか、手入力で続けられます。HTTP(S)で開いているか確認してください。';
       notifyDesignationReset(before);
       renderMaterials();render();save();
     }}
@@ -4386,6 +4446,22 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
     entries.forEach(e=>{ if(e.isIntersecting) (document.querySelectorAll?document.querySelectorAll('[data-rail]'):[]).forEach(b=>b.classList.toggle('rail-active',b.dataset.rail==='#'+e.target.id)); });
   },{rootMargin:'-40% 0px -55% 0px'});
   railSections.forEach(id=>{const el=byId(id); if(el) railObserver.observe(el);});
+
+  // v1.9.0 Dot統合修正: 対応範囲表示・自動保存選択式・JSON保存常時
+  const PACK_MUNIS=['大田区','江戸川区','品川区','世田谷区','渋谷区','新宿区','港区','中央区','千代田区','文京区','台東区','墨田区','江東区','中野区','杉並区','豊島区','北区','荒川区','板橋区','練馬区','足立区','葛飾区','目黒区','八王子市','立川市','武蔵野市','府中市','調布市','町田市','横浜市','川崎市','藤沢市','相模原市','横須賀市','名古屋市','豊田市','岡崎市','一宮市','春日井市','静岡市','浜松市','沼津市','富士市'];
+  function updateCoverage(){
+    const el=byId('coverage-status'); if(!el)return;
+    const title=state.location?.title||'';
+    if(!state.location?.confirmedAt){el.textContent='対応範囲：住所を確定すると表示します（条例まで対応／地図情報のみ／対象外）';return;}
+    const muni=(typeof municipality==='function')?municipality(title):'';
+    const gisPref=/^(東京都|神奈川県|静岡県|愛知県)/.test(title);
+    el.textContent='対応範囲：'+(PACK_MUNIS.includes(muni)?'条例まで対応（'+muni+'）':gisPref?'地図情報のみ（'+(muni||title)+'の条例は未収録・要確認）':'対象外（GIS・条例とも未収録・手入力と窓口確認）');
+  }
+  if(typeof setInterval==='function')setInterval(updateCoverage,800); updateCoverage();
+  const toggle=byId('autosave-toggle');
+  if(toggle){toggle.checked=autosaveOn;toggle.addEventListener('change',()=>{autosaveOn=toggle.checked;try{localStorage.setItem(AUTOSAVE_PREF,autosaveOn?'on':'off');if(!autosaveOn)localStorage.removeItem(AUTOSAVE_KEY);}catch{}save();});}
+  byId('autosave-delete')?.addEventListener('click',()=>{try{localStorage.removeItem(AUTOSAVE_KEY);}catch{}byId('save-status').textContent='自動保存データを削除しました';});
+  byId('json-top')?.addEventListener('click',()=>byId('json').click());
 })();
 
 </script>
