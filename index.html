@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f2">
   <title>建築条例調査くん | 建築計画のための調査支援</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuW7uuevieadoeS+i+iqv+afu+OBj+OCkyI+CiAgPCEtLSDmjqHnlKjmoYhB44CM5pW35Zyw44Or44O844Oa44CNYXBwIGljb24gLyBmYXZpY29u44CC44K/44Kk44OrPeiXjSAjMUY0QTZC44CB57eaPeeZveOAgeODgeOCp+ODg+OCrz3pu4TlnJ8gI0UzQUU0NSAtLT4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzFGNEE2QiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyIDMyKSBzY2FsZSguODYpIHRyYW5zbGF0ZSgtMzIgLTMwLjUpIiBjb2xvcj0iI0ZGRkZGRiI+CiAgICA8cGF0aCBkPSJNOSAxMiBMMzkgOCBMNDUgMzggTDEyIDQzIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik00NS41IDM5LjUgTDU1IDUyIiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xNy41IDI2LjUgTDI0IDMyLjUgTDM1LjUgMTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNFM0FFNDUiLz4KICA8L2c+Cjwvc3ZnPgo=" type="image/svg+xml">
   <style>
@@ -504,6 +505,64 @@ button:disabled { opacity:.6; cursor:wait; }
 
 .feedback-preview { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; background: #f7faf7; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
 
+/* ===== v1.8.3 iPhone Duo 全幅対応（黒帯なし） ===== */
+html, body { width: 100%; max-width: 100%; overflow-x: hidden; background: #f5f6f2; }
+body { min-height: 100dvh; }
+.topbar, .workspace, footer { width: 100%; }
+.top-inner, .workspace {
+  max-width: none; margin: 0;
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+}
+@media screen and (min-width: 700px) {
+  .layout { grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 16px; }
+  .top-inner, .workspace { padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+}
+@media screen and (min-width: 1200px) {
+  .top-inner, .workspace { padding-left: max(32px, env(safe-area-inset-left)); padding-right: max(32px, env(safe-area-inset-right)); }
+}
+.mini-summary {
+  left: 0; right: 0; width: 100%;
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+}
+img, iframe, table { max-width: 100%; }
+
+/* v1.8.3 フローティング操作レール（Duo展開・大画面のみ） */
+.rail { display: none; }
+@media screen and (min-width: 700px) {
+  .workspace { padding-right: max(92px, calc(env(safe-area-inset-right) + 84px)); }
+  .rail {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    position: fixed; right: max(14px, env(safe-area-inset-right)); top: 50%;
+    transform: translateY(-50%); z-index: 30;
+    padding: 10px 7px; border-radius: 999px;
+    background: rgba(255,255,255,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(40,87,72,.18); box-shadow: 0 10px 30px rgba(28,57,42,.18);
+    animation: rail-in .45s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  .rail button {
+    position: relative; width: 52px; height: 52px; border-radius: 50%;
+    border: 0; background: transparent; color: var(--green);
+    font-size: 13px; font-weight: 750; cursor: pointer;
+    transition: transform .18s cubic-bezier(.2,1.6,.4,1), background .18s, color .18s;
+  }
+  .rail button:hover { background: #e8efe9; transform: scale(1.14); }
+  .rail button:active { transform: scale(.9); background: var(--green); color: #fff; }
+  .rail button.rail-active { background: var(--green); color: #fff; transform: scale(1.1); box-shadow: 0 6px 16px rgba(40,87,72,.35); }
+  .rail-sep { width: 28px; height: 1px; background: var(--line); margin: 3px 0; }
+  .rail-badge {
+    position: absolute; top: 2px; right: 2px; min-width: 20px; height: 20px;
+    padding: 0 5px; border-radius: 999px; background: #a12627; color: #fff;
+    font-size: 11px; line-height: 20px; text-align: center;
+    animation: rail-pop .35s cubic-bezier(.2,1.8,.4,1) both;
+  }
+}
+@keyframes rail-in { from { opacity: 0; transform: translate(24px,-50%) scale(.9); } to { opacity: 1; transform: translate(0,-50%) scale(1); } }
+@keyframes rail-pop { from { transform: scale(.4); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .rail, .rail-badge { animation: none; } .rail button { transition: none; } }
+@media print { .rail { display: none !important; } }
+
 </style>
   
   
@@ -518,7 +577,7 @@ button:disabled { opacity:.6; cursor:wait; }
   <header class="topbar">
     <div class="top-inner">
       <a href="#" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOTIgNjQiIHdpZHRoPSIyOTIiIGhlaWdodD0iNjQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i5bu656+J5p2h5L6L6Kq/5p+744GP44KTIj4KICA8IS0tIOaOoeeUqOahiEHjgIzmlbflnLDjg6vjg7zjg5rjgI0rIOODr+ODvOODieODnuODvOOCr+OAggogICAgICAg5paH5a2X44Gv44K344K544OG44Og44OV44Kp44Oz44OI5oyH5a6a77yI5aSW6YOo44OV44Kp44Oz44OI5LiN5L2/55So77yJ44CC5Y2w5Yi35YWl56i/44O755yL5p2/562J44Gn5a2X5b2i44KS5Zu65a6a44GX44Gf44GE5aC05ZCI44GvIElsbHVzdHJhdG9yL0ZpZ21hIOOBp+OCouOCpuODiOODqeOCpOODs+WMluOBmeOCi+OBk+OBqOOAgiAtLT4KICA8ZyBjb2xvcj0iIzFGNEE2QiI+CiAgICA8cGF0aCBkPSJNOSAxMiBMMzkgOCBMNDUgMzggTDEyIDQzIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik00NS41IDM5LjUgTDU1IDUyIiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xNy41IDI2LjUgTDI0IDMyLjUgTDM1LjUgMTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNEMzlBMkMiLz4KICA8L2c+CiAgPHRleHQgeD0iNzIiIHk9IjM2IiBmb250LWZhbWlseT0iSGlyYWdpbm8gU2FucywgSGlyYWdpbm8gS2FrdSBHb3RoaWMgUHJvTiwgWXUgR290aGljIFVJLCBZdSBHb3RoaWMsIE1laXJ5bywgTm90byBTYW5zIEpQLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMUUyMzI4IiBsZXR0ZXItc3BhY2luZz0iMC41Ij7lu7rnr4nmnaHkvovoqr/mn7s8dHNwYW4gZmlsbD0iIzFGNEE2QiIgZm9udC13ZWlnaHQ9IjYwMCI+44GP44KTPC90c3Bhbj48L3RleHQ+CiAgPHRleHQgeD0iNzMiIHk9IjU0IiBmb250LWZhbWlseT0iSGlyYWdpbm8gU2FucywgSGlyYWdpbm8gS2FrdSBHb3RoaWMgUHJvTiwgWXUgR290aGljIFVJLCBZdSBHb3RoaWMsIE1laXJ5bywgTm90byBTYW5zIEpQLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM1QjYzNkIiIGxldHRlci1zcGFjaW5nPSIyLjIiPuaVt+WcsOOBruadoeS+i+iqv+afu+OCouOCt+OCueOCv+ODs+ODiDwvdGV4dD4KPC9zdmc+Cg==" alt="建築条例調査くん" height="44"></a>
-      <div class="header-right"><img class="header-mascot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMjIiIGZpbGw9IiNlMGYxZTciLz48cGF0aCBkPSJNMTcgMTkgNDggMTQgNTUgNDcgMjEgNTJaIiBmaWxsPSIjZmZmZGYzIiBzdHJva2U9IiMxZjRhNmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NCA0OCA2NyA2NCIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzEiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMjkiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxwYXRoIGQ9Ik0zMCAzOXE2IDYgMTItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTUxIDIzIDUgNCA5LTExIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2FlNDUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2Y2YjdhMyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmNmI3YTMiLz48L3N2Zz4K" alt="" width="42" height="42"><span class="area-label">東京・神奈川・静岡・愛知GIS対応版</span><span class="version">v1.8.2</span></div>
+      <div class="header-right"><img class="header-mascot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMjIiIGZpbGw9IiNlMGYxZTciLz48cGF0aCBkPSJNMTcgMTkgNDggMTQgNTUgNDcgMjEgNTJaIiBmaWxsPSIjZmZmZGYzIiBzdHJva2U9IiMxZjRhNmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NCA0OCA2NyA2NCIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzEiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMjkiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxwYXRoIGQ9Ik0zMCAzOXE2IDYgMTItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTUxIDIzIDUgNCA5LTExIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2FlNDUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2Y2YjdhMyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmNmI3YTMiLz48L3N2Zz4K" alt="" width="42" height="42"><span class="area-label">東京・神奈川・静岡・愛知GIS対応版</span><span class="version">v1.8.3</span></div>
     </div>
   </header>
   <main class="workspace">
@@ -637,8 +696,20 @@ button:disabled { opacity:.6; cursor:wait; }
       <div class="actions"><a id="feedback-mail" class="button primary" href="mailto:">メールで意見を送る</a><button id="feedback-copy" class="button" type="button">意見文をコピー</button></div>
       <details><summary>送信される文面を確認</summary><pre id="feedback-preview" class="feedback-preview"></pre></details>
     </section>
-    <footer><p>本ツールは企画段階の検討補助です。最終判断は関係法令の原文確認と行政窓口への確認によります。</p><p>建築条例調査くん v1.8.2　|　規則データ v1.8.2</p></footer>
+    <footer><p>本ツールは企画段階の検討補助です。最終判断は関係法令の原文確認と行政窓口への確認によります。</p><p>建築条例調査くん v1.8.3　|　規則データ v1.8.3</p></footer>
     <a id="mini-summary" class="mini-summary no-print" href="#results"><span id="mini-summary-text">概算結果を見る</span><span aria-hidden="true"> ↑</span></a>
+    <nav class="rail no-print" aria-label="クイック操作">
+      <button type="button" data-rail="#project" aria-label="01 計画敷地概要へ">01</button>
+      <button type="button" data-rail="#planning" aria-label="02 都市計画情報へ">02</button>
+      <button type="button" data-rail="#building" aria-label="03 計画建物概要へ">03</button>
+      <button type="button" data-rail="#checklist" aria-label="04 関連法規・条例一覧へ">04</button>
+      <button type="button" data-rail="#confirm" aria-label="05 役所確認リストへ">05<span class="rail-badge" id="rail-badge" hidden></span></button>
+      <button type="button" data-rail="#procedures" aria-label="06 申請スケジュールへ">06</button>
+      <span class="rail-sep"></span>
+      <button type="button" data-rail-action="save" aria-label="JSON保存">保存</button>
+      <button type="button" data-rail-action="print" aria-label="印刷・PDF保存">印刷</button>
+      <button type="button" data-rail-action="top" aria-label="トップへ">↑</button>
+    </nav>
   </main>
 <script>
 (function (root) {
@@ -3178,7 +3249,7 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
 'use strict';
 (() => {
   const { parkingAllocation, parkingIds, extraConclusions, calculate, useDecision, evaluateForLocation, confirmations, UNIT_ERROR, unitError, designationIds, designationOptions, designationStatus, designationText, answerCategories, hasAnswer, isResolved, confirmationSummary, feedbackText, feedbackMailto, state4, applyVerdicts } = SurveyLogic;
-  const VERSION = '1.8.2';
+  const VERSION = '1.8.3';
   const byId = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const textField = (id, label, hint, wide = false) => ({id,label,hint,wide,type:'text'});
@@ -4259,6 +4330,30 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
   renderMatrix();
   populate();
   if (loadWarning) { const w=byId('load-warning'); if (w) { w.textContent=loadWarning; w.hidden=false; } }
+
+  // v1.8.3 フローティング操作レール
+  (document.querySelectorAll?document.querySelectorAll('[data-rail]'):[]).forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelector(btn.dataset.rail)?.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+  (document.querySelectorAll?document.querySelectorAll('[data-rail-action]'):[]).forEach(btn=>btn.addEventListener('click',()=>{
+    const a=btn.dataset.railAction;
+    if(a==='top') window.scrollTo({top:0,behavior:'smooth'});
+    if(a==='print') byId('print')?.click();
+    if(a==='save') byId('json')?.click();
+  }));
+  const railBadge=byId('rail-badge');
+  const syncRailBadge=()=>{
+    const m=(byId('confirm-count')?.textContent||'').match(/\d+/);
+    const n=m?Number(m[0]):0;
+    if(railBadge){ railBadge.hidden=!n; railBadge.textContent=n||''; }
+  };
+  if(byId('confirm-count') && typeof MutationObserver!=='undefined') new MutationObserver(syncRailBadge).observe(byId('confirm-count'),{childList:true,characterData:true,subtree:true});
+  syncRailBadge();
+  const railSections=['project','planning','building','checklist','confirm','procedures'];
+  const railObserver=typeof IntersectionObserver==='undefined'?{observe(){}}:new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) (document.querySelectorAll?document.querySelectorAll('[data-rail]'):[]).forEach(b=>b.classList.toggle('rail-active',b.dataset.rail==='#'+e.target.id)); });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  railSections.forEach(id=>{const el=byId(id); if(el) railObserver.observe(el);});
 })();
 
 </script>
