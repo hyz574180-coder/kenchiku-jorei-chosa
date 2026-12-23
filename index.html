@@ -501,6 +501,8 @@ button:disabled { opacity:.6; cursor:wait; }
 @media(max-width:640px){.gantt-row{grid-template-columns:118px 1fr}.gantt-label{font-size:12px;padding:5px 6px}}
 @media print{#schedule-gantt,#schedule-list{display:block!important}.gantt{break-inside:avoid}.gantt-row{grid-template-columns:170px 1fr;min-height:28px}.gantt-label{font-size:9pt}.gantt-date{font-size:7pt;top:20px}.gantt-bar{top:7px;height:11px}.gantt-milestone{top:9px;width:10px;height:10px}}
 
+.feedback-preview { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; background: #f7faf7; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+
 </style>
   
   
@@ -515,7 +517,7 @@ button:disabled { opacity:.6; cursor:wait; }
   <header class="topbar">
     <div class="top-inner">
       <a href="#" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOTIgNjQiIHdpZHRoPSIyOTIiIGhlaWdodD0iNjQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i5bu656+J5p2h5L6L6Kq/5p+744GP44KTIj4KICA8IS0tIOaOoeeUqOahiEHjgIzmlbflnLDjg6vjg7zjg5rjgI0rIOODr+ODvOODieODnuODvOOCr+OAggogICAgICAg5paH5a2X44Gv44K344K544OG44Og44OV44Kp44Oz44OI5oyH5a6a77yI5aSW6YOo44OV44Kp44Oz44OI5LiN5L2/55So77yJ44CC5Y2w5Yi35YWl56i/44O755yL5p2/562J44Gn5a2X5b2i44KS5Zu65a6a44GX44Gf44GE5aC05ZCI44GvIElsbHVzdHJhdG9yL0ZpZ21hIOOBp+OCouOCpuODiOODqeOCpOODs+WMluOBmeOCi+OBk+OBqOOAgiAtLT4KICA8ZyBjb2xvcj0iIzFGNEE2QiI+CiAgICA8cGF0aCBkPSJNOSAxMiBMMzkgOCBMNDUgMzggTDEyIDQzIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik00NS41IDM5LjUgTDU1IDUyIiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xNy41IDI2LjUgTDI0IDMyLjUgTDM1LjUgMTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNEMzlBMkMiLz4KICA8L2c+CiAgPHRleHQgeD0iNzIiIHk9IjM2IiBmb250LWZhbWlseT0iSGlyYWdpbm8gU2FucywgSGlyYWdpbm8gS2FrdSBHb3RoaWMgUHJvTiwgWXUgR290aGljIFVJLCBZdSBHb3RoaWMsIE1laXJ5bywgTm90byBTYW5zIEpQLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMUUyMzI4IiBsZXR0ZXItc3BhY2luZz0iMC41Ij7lu7rnr4nmnaHkvovoqr/mn7s8dHNwYW4gZmlsbD0iIzFGNEE2QiIgZm9udC13ZWlnaHQ9IjYwMCI+44GP44KTPC90c3Bhbj48L3RleHQ+CiAgPHRleHQgeD0iNzMiIHk9IjU0IiBmb250LWZhbWlseT0iSGlyYWdpbm8gU2FucywgSGlyYWdpbm8gS2FrdSBHb3RoaWMgUHJvTiwgWXUgR290aGljIFVJLCBZdSBHb3RoaWMsIE1laXJ5bywgTm90byBTYW5zIEpQLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM1QjYzNkIiIGxldHRlci1zcGFjaW5nPSIyLjIiPuaVt+WcsOOBruadoeS+i+iqv+afu+OCouOCt+OCueOCv+ODs+ODiDwvdGV4dD4KPC9zdmc+Cg==" alt="建築条例調査くん" height="44"></a>
-      <div class="header-right"><img class="header-mascot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMjIiIGZpbGw9IiNlMGYxZTciLz48cGF0aCBkPSJNMTcgMTkgNDggMTQgNTUgNDcgMjEgNTJaIiBmaWxsPSIjZmZmZGYzIiBzdHJva2U9IiMxZjRhNmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NCA0OCA2NyA2NCIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzEiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMjkiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxwYXRoIGQ9Ik0zMCAzOXE2IDYgMTItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTUxIDIzIDUgNCA5LTExIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2FlNDUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2Y2YjdhMyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmNmI3YTMiLz48L3N2Zz4K" alt="" width="42" height="42"><span class="area-label">東京・神奈川・静岡・愛知GIS対応版</span><span class="version">v1.7.0</span></div>
+      <div class="header-right"><img class="header-mascot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMjIiIGZpbGw9IiNlMGYxZTciLz48cGF0aCBkPSJNMTcgMTkgNDggMTQgNTUgNDcgMjEgNTJaIiBmaWxsPSIjZmZmZGYzIiBzdHJva2U9IiMxZjRhNmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NCA0OCA2NyA2NCIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzEiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMjkiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxwYXRoIGQ9Ik0zMCAzOXE2IDYgMTItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTUxIDIzIDUgNCA5LTExIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2FlNDUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2Y2YjdhMyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmNmI3YTMiLz48L3N2Zz4K" alt="" width="42" height="42"><span class="area-label">東京・神奈川・静岡・愛知GIS対応版</span><span class="version">v1.7.1</span></div>
     </div>
   </header>
   <main class="workspace">
@@ -624,7 +626,14 @@ button:disabled { opacity:.6; cursor:wait; }
       <div><h2>調査シートを出力</h2><p class="muted">案件データ、判定結果、役所との確認記録、申請・届出とスケジュールを保存できます。この公開版は自動保存しません。入力はこの画面を開いている間だけ保持され、閉じる・再読み込みすると消えます。作業の区切りごとにJSON保存し、続きはJSON読込で再開してください。</p><p id="export-status" class="muted" role="status"></p></div>
       <div class="actions"><button id="csv" class="button">CSV ダウンロード</button><button id="json" class="button">JSON 保存</button><button id="import" class="button">JSON 読込</button><input type="file" id="file" hidden><button id="print" class="button primary">要約版 印刷 / PDF 保存</button></div><p class="hint">提出用PDFでは印刷設定の「ヘッダーとフッター」をオフにすると、URLやファイルパス等を非表示にできます。</p>
     </section>
-    <footer><p>本ツールは企画段階の検討補助です。最終判断は関係法令の原文確認と行政窓口への確認によります。</p><p>建築条例調査くん v1.7.0　|　規則データ v1.7.0</p></footer>
+    <section class="panel no-print" id="feedback">
+      <div><h2>意見・修正依頼</h2><p class="muted">判定や表示への意見・修正依頼を、案件の基本情報と判定結果の要約付きで送れます。文面はこの端末内でのみ生成され、自動送信はされません。メール作成では宛先を自分で入力してください。</p>
+      <p class="hint">個人情報の注意：案件名・地番・氏名・電話番号など、送りたくない情報は送信前に削除してください。</p>
+      <p id="feedback-status" class="muted" role="status"></p></div>
+      <div class="actions"><a id="feedback-mail" class="button primary" href="mailto:">メールで意見を送る</a><button id="feedback-copy" class="button" type="button">意見文をコピー</button></div>
+      <details><summary>送信される文面を確認</summary><pre id="feedback-preview" class="feedback-preview"></pre></details>
+    </section>
+    <footer><p>本ツールは企画段階の検討補助です。最終判断は関係法令の原文確認と行政窓口への確認によります。</p><p>建築条例調査くん v1.7.1　|　規則データ v1.7.1</p></footer>
     <a id="mini-summary" class="mini-summary no-print" href="#results"><span id="mini-summary-text">概算結果を見る</span><span aria-hidden="true"> ↑</span></a>
   </main>
 <script>
@@ -1033,7 +1042,7 @@ button:disabled { opacity:.6; cursor:wait; }
       }
     }
   ].map(rule => ({
-    version:'1.7.0', checked:rule.url ? (['green','parking','landscape','access','development','fill','district','fire','soil','heritage','cityplan-facility','aviation'].includes(rule.id)?verified:date) : '', thresholds:'閾値要確認', naAllowed:false,
+    version:'1.7.1', checked:rule.url ? (['green','parking','landscape','access','development','fill','district','fire','soil','heritage','cityplan-facility','aviation'].includes(rule.id)?verified:date) : '', thresholds:'閾値要確認', naAllowed:false,
     evaluate:p=>result(unknown,'用途 '+shown(p.use)+'／敷地 '+shown(p.site,'㎡')+'／延床 '+shown(p.floorArea,'㎡')+'。閾値要確認。'),
     ...rule,
     scope: ['neighbors','green','bicycle','landscape','development','district'].includes(rule.id) ? 'ward' : ['parking','access','tokyo-safety'].includes(rule.id) ? 'tokyo' : 'national',
@@ -1818,7 +1827,39 @@ button:disabled { opacity:.6; cursor:wait; }
     for (const k of Object.keys(c)) c[k] = L(c[k]);
     return c;
   }
-  const api = {municipality,localizeText,parkingAllocation,parkingIds,extraConclusions,calculate,useDecision,evaluate,evaluateForLocation,confirmations,roadStatus,UNIT_ERROR,unitError,designationIds,designationOptions,designationStatus,designationText,answerCategories,hasAnswer,isResolved,confirmationSummary};
+  // 意見・修正依頼テキスト。案件の基本情報と判定要約を自動で含める。
+  // 宛先は未定のため mailto は宛先空欄（利用者が宛先を入れる）。個人情報注意書き付き。
+  function feedbackText(p, results, version) {
+    p = p || {};
+    const v = (value, unit='') => value ? value + unit : '未入力';
+    const counts = {};
+    for (const r of results || []) counts[r.status] = (counts[r.status] || 0) + 1;
+    const summary = Object.entries(counts).map(([s,n]) => s + ' ' + n + '件').join('／') || '判定なし';
+    const lines = (results || []).map(r => '- ' + r.name + '：' + r.status + (r.headline ? '（' + r.headline + '）' : ''));
+    return [
+      '建築条例調査くん v' + (version || '') + ' への意見・修正依頼',
+      '',
+      '【意見・修正依頼の内容】',
+      '（ここに書いてください。どの項目の、どの判定・表示が、どう違うか／どうなると良いか）',
+      '',
+      '【案件の基本情報（自動入力）】',
+      '所在地：' + v(p.address),
+      '計画用途：' + v(p.use) + '／工事種別：' + (p.work || '新築（前提）'),
+      '敷地面積：' + v(p.site,'㎡') + '／延床面積：' + v(p.floorArea,'㎡') + '／最高高さ：' + v(p.height,'m') + '／地上階数：' + v(p.floors,'階') + (p.units ? '／住戸数：' + p.units + '戸' : ''),
+      '用途地域：' + v(p.zone) + '／建ぺい率：' + v(p.bcr,'%') + '／容積率：' + v(p.far,'%') + '／防火地域：' + v(p.fireZone),
+      '',
+      '【判定結果の要約（自動入力）】',
+      summary,
+      ...lines,
+      '',
+      '※個人情報の注意：案件名・地番・氏名・電話番号など、送りたくない情報は送信前に削除してください。この文面は端末内でのみ生成され、自動送信はされません。',
+    ].join('\n');
+  }
+  function feedbackMailto(p, results, version) {
+    const subject = '建築条例調査くん v' + (version || '') + ' 意見・修正依頼';
+    return 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(feedbackText(p, results, version));
+  }
+  const api = {municipality,localizeText,parkingAllocation,parkingIds,extraConclusions,calculate,useDecision,evaluate,evaluateForLocation,confirmations,roadStatus,UNIT_ERROR,unitError,designationIds,designationOptions,designationStatus,designationText,answerCategories,hasAnswer,isResolved,confirmationSummary,feedbackText,feedbackMailto};
   if (typeof module !== 'undefined') module.exports = api;
   else root.SurveyLogic = api;
 })(globalThis);
@@ -3069,8 +3110,8 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
 <script>
 'use strict';
 (() => {
-  const { parkingAllocation, parkingIds, extraConclusions, calculate, useDecision, evaluateForLocation, confirmations, UNIT_ERROR, unitError, designationIds, designationOptions, designationStatus, designationText, answerCategories, hasAnswer, isResolved, confirmationSummary } = SurveyLogic;
-  const VERSION = '1.7.0';
+  const { parkingAllocation, parkingIds, extraConclusions, calculate, useDecision, evaluateForLocation, confirmations, UNIT_ERROR, unitError, designationIds, designationOptions, designationStatus, designationText, answerCategories, hasAnswer, isResolved, confirmationSummary, feedbackText, feedbackMailto } = SurveyLogic;
+  const VERSION = '1.7.1';
   const byId = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const textField = (id, label, hint, wide = false) => ({id,label,hint,wide,type:'text'});
@@ -3489,6 +3530,8 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
     renderRules();
     renderConfirmations();
     renderSchedule();
+    byId('feedback-mail').href=feedbackMailto(state.project,currentResults,VERSION);
+    byId('feedback-preview').textContent=feedbackText(state.project,currentResults,VERSION);
     snapshot();
   }
   function populate() {
@@ -3608,6 +3651,11 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
       return success;
     }
   }
+  byId('feedback-copy').addEventListener('click',async()=>{
+    const value=feedbackText(state.project,currentResults,VERSION);
+    if(await copy(value)) byId('feedback-status').textContent='意見文をコピーしました。貼り付けて、送りたくない情報を削除してから送ってください。';
+    else window.prompt('意見文をコピーしてください',value);
+  });
   byId('confirm-list').addEventListener('click',async event=>{
     const reconfirm=event.target.closest('[data-reconfirm]');
     if(reconfirm) {
