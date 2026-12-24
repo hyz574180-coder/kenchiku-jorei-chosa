@@ -648,6 +648,11 @@ img, iframe, table { max-width: 100%; }
 .sub-results ul{margin:.3rem 0 .3rem 1.1rem;padding:0}
 #go-summary{border:2px solid #555;border-radius:8px;padding:.8rem 1rem;margin-top:1rem}
 
+/* v2.3.2 セクション見出しアイコン（操作レールと共通） */
+.section-num { display:inline-flex; align-items:center; gap:6px; }
+.section-icon { width:18px; height:18px; flex:none; }
+@media print { .section-icon { width:14px; height:14px; } }
+
 </style>
   
   
@@ -662,7 +667,7 @@ img, iframe, table { max-width: 100%; }
   <header class="topbar">
     <div class="top-inner">
       <a href="#" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOTIgNjQiIHdpZHRoPSIyOTIiIGhlaWdodD0iNjQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i5bu656+J5p2h5L6L6Kq/5p+744GP44KTIj4KICA8IS0tIOaOoeeUqOahiEHjgIzmlbflnLDjg6vjg7zjg5rjgI0rIOODr+ODvOODieODnuODvOOCr+OAggogICAgICAg5paH5a2X44Gv44K344K544OG44Og44OV44Kp44Oz44OI5oyH5a6a77yI5aSW6YOo44OV44Kp44Oz44OI5LiN5L2/55So77yJ44CC5Y2w5Yi35YWl56i/44O755yL5p2/562J44Gn5a2X5b2i44KS5Zu65a6a44GX44Gf44GE5aC05ZCI44GvIElsbHVzdHJhdG9yL0ZpZ21hIOOBp+OCouOCpuODiOODqeOCpOODs+WMluOBmeOCi+OBk+OBqOOAgiAtLT4KICA8ZyBjb2xvcj0iIzFGNEE2QiI+CiAgICA8cGF0aCBkPSJNOSAxMiBMMzkgOCBMNDUgMzggTDEyIDQzIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik00NS41IDM5LjUgTDU1IDUyIiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xNy41IDI2LjUgTDI0IDMyLjUgTDM1LjUgMTkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNEMzlBMkMiLz4KICA8L2c+CiAgPHRleHQgeD0iNzIiIHk9IjM2IiBmb250LWZhbWlseT0iSGlyYWdpbm8gU2FucywgSGlyYWdpbm8gS2FrdSBHb3RoaWMgUHJvTiwgWXUgR290aGljIFVJLCBZdSBHb3RoaWMsIE1laXJ5bywgTm90byBTYW5zIEpQLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMUUyMzI4IiBsZXR0ZXItc3BhY2luZz0iMC41Ij7lu7rnr4nmnaHkvovoqr/mn7s8dHNwYW4gZmlsbD0iIzFGNEE2QiIgZm9udC13ZWlnaHQ9IjYwMCI+44GP44KTPC90c3Bhbj48L3RleHQ+CiAgPHRleHQgeD0iNzMiIHk9IjU0IiBmb250LWZhbWlseT0iSGlyYWdpbm8gU2FucywgSGlyYWdpbm8gS2FrdSBHb3RoaWMgUHJvTiwgWXUgR290aGljIFVJLCBZdSBHb3RoaWMsIE1laXJ5bywgTm90byBTYW5zIEpQLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM1QjYzNkIiIGxldHRlci1zcGFjaW5nPSIyLjIiPuaVt+WcsOOBruadoeS+i+iqv+afu+OCouOCt+OCueOCv+ODs+ODiDwvdGV4dD4KPC9zdmc+Cg==" alt="建築条例調査くん" height="44"></a>
-      <div class="header-right"><img class="header-mascot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMjIiIGZpbGw9IiNlMGYxZTciLz48cGF0aCBkPSJNMTcgMTkgNDggMTQgNTUgNDcgMjEgNTJaIiBmaWxsPSIjZmZmZGYzIiBzdHJva2U9IiMxZjRhNmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NCA0OCA2NyA2NCIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzEiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMjkiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxwYXRoIGQ9Ik0zMCAzOXE2IDYgMTItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTUxIDIzIDUgNCA5LTExIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2FlNDUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2Y2YjdhMyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmNmI3YTMiLz48L3N2Zz4K" alt="" width="42" height="42"><span class="area-label">全国47都道府県GIS対応版</span><span class="version">v2.3.1</span></div>
+      <div class="header-right"><img class="header-mascot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMjIiIGZpbGw9IiNlMGYxZTciLz48cGF0aCBkPSJNMTcgMTkgNDggMTQgNTUgNDcgMjEgNTJaIiBmaWxsPSIjZmZmZGYzIiBzdHJva2U9IiMxZjRhNmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NCA0OCA2NyA2NCIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzEiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMjkiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxwYXRoIGQ9Ik0zMCAzOXE2IDYgMTItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTUxIDIzIDUgNCA5LTExIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2FlNDUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2Y2YjdhMyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmNmI3YTMiLz48L3N2Zz4K" alt="" width="42" height="42"><span class="area-label">全国47都道府県GIS対応版</span><span class="version">v2.3.2</span></div>
     </div>
   </header>
   <main class="workspace">
@@ -684,7 +689,7 @@ img, iframe, table { max-width: 100%; }
     <div class="layout">
       <div class="forms">
         <section class="panel" id="project">
-          <div class="section-heading"><span class="section-num">01</span><div><h2>計画敷地概要</h2><p>所在地・敷地面積・接道・道路</p></div><span class="stamp" id="project-stamp"></span></div>
+          <div class="section-heading"><span class="section-num"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>01</span></span><div><h2>計画敷地概要</h2><p>所在地・敷地面積・接道・道路</p></div><span class="stamp" id="project-stamp"></span></div>
           <p id="coverage-status" class="coverage-status" role="status">対応範囲：住所を確定すると表示します</p><div id="project-fields" class="fields"></div>
           <div id="address-tools" class="address-tools no-print">
             <button id="address-search" class="button primary" type="button">🔎 住所から自動取得</button>
@@ -707,7 +712,7 @@ img, iframe, table { max-width: 100%; }
           
         </section>
         <section class="panel" id="planning">
-          <div class="section-heading"><span class="section-num">02</span><div><h2>都市計画情報</h2><p>敷地情報より判定：用途地域・建ぺい・容積・防火・高度・日影・斜線など</p></div><span class="stamp" id="planning-stamp"></span></div>
+          <div class="section-heading"><span class="section-num"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>02</span></span><div><h2>都市計画情報</h2><p>敷地情報より判定：用途地域・建ぺい・容積・防火・高度・日影・斜線など</p></div><span class="stamp" id="planning-stamp"></span></div>
           <div class="mascot-note"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMjIiIGZpbGw9IiNlMGYxZTciLz48cGF0aCBkPSJNMTcgMTkgNDggMTQgNTUgNDcgMjEgNTJaIiBmaWxsPSIjZmZmZGYzIiBzdHJva2U9IiMxZjRhNmIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NCA0OCA2NyA2NCIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMzEiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iMjkiIHI9IjIuNyIgZmlsbD0iIzFmNGE2YiIvPjxwYXRoIGQ9Ik0zMCAzOXE2IDYgMTItMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWY0YTZiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTUxIDIzIDUgNCA5LTExIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2FlNDUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjUiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2Y2YjdhMyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmNmI3YTMiLz48L3N2Zz4K" alt="" width="52" height="52"><p id="planning-status" role="status"></p></div>
           <p id="designation-reset-notice" class="load-warning" role="status" hidden></p>
           <p class="note">住居表示の位置であり地番・敷地形状ではありません。出典 <a href="https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000028" target="_blank" rel="noopener noreferrer">東京都都市整備局 都市計画決定情報GISデータ</a>（GIS基準日：令和7年3月31日、取得日：2026-12-20、<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）。座標変換・簡略化済み。<a href="https://www.opendata.metro.tokyo.lg.jp/toshiseibi/gis_teigisho.pdf#page=2" target="_blank" rel="noopener noreferrer">データ定義書 pp.2–5</a>。外壁後退距離・敷地面積最低限度・高さ最高限度は用途地域GIS属性から自動取得し、0値は「指定なし」と表示します。日影規制は<a href="https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d2000000022" target="_blank" rel="noopener noreferrer">東京都日影条例第4条図書区域GISデータ</a>（区部：令和5年4月28日現在／多摩：令和6年4月26日現在、CC BY 4.0）から自動取得しますが、収録は第4条図書区域のみのため、未取得の場合は都市計画図で確認してください。</p>
@@ -728,7 +733,7 @@ img, iframe, table { max-width: 100%; }
           <details class="matrix-details no-print"><summary>簡易マトリクスを表示</summary><div id="matrix" class="table-scroll"></div></details>
         </section>
         <section class="panel" id="building">
-          <div class="section-heading"><span class="section-num">03</span><div><h2>計画建物概要</h2><p>用途・延床・階数・高さ・住戸数など（関連法規・条例の判定条件）</p></div></div>
+          <div class="section-heading"><span class="section-num"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2M12 7h.01M12 11h.01M12 15h.01"/></svg><span>03</span></span><div><h2>計画建物概要</h2><p>用途・延床・階数・高さ・住戸数など（関連法規・条例の判定条件）</p></div></div>
           <p class="note">面積の定義：延べ面積（延床）／容積対象床面積／特殊建築物の用途部分の床面積／バリアフリー対象部分の床面積／店舗面積／工場作業場床面積は、それぞれ別の判定に使います。該当する欄に分けて入力してください（未入力の場合は判定を確定しません）。</p>
           <div id="building-fields" class="fields"></div>
           <details id="extra-details" class="extra"><summary>条例判定の補足条件（判定精度を上げる）</summary><p id="extra-prompt" class="hint" role="status"></p><p id="extra-auto" class="hint" role="status"></p><div id="extra-fields" class="fields"></div><section class="parking-block"><h3>駐車施設附置の算定（特別区・新築）</h3><p class="hint">主用途と延床面積から用途別面積を下の５欄へ自動配分して算定します（住宅・共同住宅は共同住宅欄へ延床を配分、他は０）。複合用途の場合だけ上書き入力してください（共用部按分後、駐車・駐輪部分を除く）。</p><div id="parking-fields" class="fields"></div><div id="parking-preview" class="parking-preview" role="status"></div><section class="parking-block"><h3>緑化の算定（収録区基準）</h3><div id="green-preview" class="parking-preview" role="status"></div></section></section></details>
@@ -742,13 +747,13 @@ img, iframe, table { max-width: 100%; }
       
     </div>
     <section class="panel checklist" id="checklist">
-      <div class="section-heading"><span class="section-num">04</span><div><h2>関連法規・条例一覧</h2><p>敷地・都市計画・建物概要より判定：該当／条件付き／要確認／未判定（入力不足）／非該当の5状態でグループ分け。各項目に根拠・関連法規リンク・問い合わせ先</p></div></div>
+      <div class="section-heading"><span class="section-num"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 21h14"/><path d="M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0L5 6z"/><path d="M19 6l-2.5 6a3.5 3.5 0 0 0 5 0L19 6z"/></svg><span>04</span></span><div><h2>関連法規・条例一覧</h2><p>敷地・都市計画・建物概要より判定：該当／条件付き／要確認／未判定（入力不足）／非該当の5状態でグループ分け。各項目に根拠・関連法規リンク・問い合わせ先</p></div></div>
       <p class="note">条例・法令資料の確認日：各項目に明記（最新 2026-12-23）</p><div class="legend" aria-label="判定の凡例"><span class="badge hit">■ 該当</span><span class="badge clear">✓ 非該当（入力値ベース）</span><span class="badge condition">▲ 条件付き（条件で変わる）</span><span class="badge possible">◇ 対象外の可能性（要確認）</span><span class="badge review">？ 要確認</span><span class="badge danger">⚠ 危険・不可</span><span class="badge undetermined">… 未判定（入力不足）</span></div><p class="note">「該当」は手続き・制限の確認が必要な項目です。高さ超過など計画の見直しが必要な場合は判定理由に明記します。「非該当」はこの項目の対象外という整理であり、法適合を保証するものではありません。GIS取得値は参考情報です（取得日・出典は印刷・CSVに記録）。</p>
       <p id="precision-warning" class="load-warning" role="status" hidden></p><p class="note amendment-note">条例改正の反映未確認・最新原典は所在地の公式案内で要確認。</p><div id="rule-cards" class="no-print"></div><div id="rule-table" class="table-scroll print-only"></div>
       <p class="note">判定は入力された条件に対する一次整理です。該当・非該当の場合も原文、適用範囲、例外、施行日をご確認ください。</p>
     </section>
     <section class="panel" id="confirm">
-      <div class="section-heading"><span class="section-num">05</span><div><h2>役所確認リスト</h2><p>04で「役所確認リストに入れる」を選んだ要確認項目。確認ポイント・確認日・担当者名・回答を記録</p></div><span id="confirm-count" class="count-pill"></span></div>
+      <div class="section-heading"><span class="section-num"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="m9 14 2 2 4-4"/></svg><span>05</span></span><div><h2>役所確認リスト</h2><p>04で「役所確認リストに入れる」を選んだ要確認項目。確認ポイント・確認日・担当者名・回答を記録</p></div><span id="confirm-count" class="count-pill"></span></div>
       <p class="note">回答内容を記入し、回答区分を「回答済み」にすると回答記録済みになります。「保留」「要再確認」「区分未設定」は未確認件数に含まれます。回答で該当／非該当が確定した場合は「回答による判定確定」で選ぶと04の判定へ反映されます（要確認→確定）。該当項目の手続き・時期は引き続き確認してください。所在地・判定条件が変更された回答は再確認が必要となります。</p>
       <p id="print-counts" class="print-only note"></p>
       <div class="confirm-filters no-print"><label><input type="checkbox" id="filter-pending"> 未確認のみ</label><label><input type="checkbox" id="filter-p0"> P0 計画前のみ</label></div>
@@ -756,7 +761,7 @@ img, iframe, table { max-width: 100%; }
       <div id="confirm-list" class="no-print"></div><div id="print-confirmations" class="print-only"></div>
     </section>
     <section class="panel" id="procedures">
-      <div class="section-heading"><span class="section-num">06</span><div><h2>申請スケジュール</h2><p>申請・届出リスト＋基準点からの逆算・ガント（用途・規模で判定、区手続きは収録区のみ確定）</p></div></div>
+      <div class="section-heading"><span class="section-num"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>06</span></span><div><h2>申請スケジュール</h2><p>申請・届出リスト＋基準点からの逆算・ガント（用途・規模で判定、区手続きは収録区のみ確定）</p></div></div>
       <div id="procedure-overview"></div>
       <div id="procedure-warnings" class="note"></div>
       <label class="no-print">表示順 <select id="schedule-view"><option value="anchor">基準点別</option><option value="confirmation">確認中心（前／並行／後）</option></select></label>
@@ -788,7 +793,7 @@ img, iframe, table { max-width: 100%; }
       <div class="actions"><a id="feedback-mail" class="button primary" href="mailto:">メールで意見を送る</a><button id="feedback-copy" class="button" type="button">意見文をコピー</button></div>
       <details><summary>送信される文面を確認</summary><pre id="feedback-preview" class="feedback-preview"></pre></details>
     </section>
-    <footer><p>本ツールは企画段階の検討補助です。最終判断は関係法令の原文確認と行政窓口への確認によります。</p><p>建築条例調査くん v2.3.1　|　規則データ v2.3.1</p></footer>
+    <footer><p>本ツールは企画段階の検討補助です。最終判断は関係法令の原文確認と行政窓口への確認によります。</p><p>建築条例調査くん v2.3.2　|　規則データ v2.3.2</p></footer>
     <a id="mini-summary" class="mini-summary no-print" href="#results"><span id="mini-summary-text">概算結果を見る</span><span aria-hidden="true"> ↑</span></a>
     <nav class="rail no-print" aria-label="クイック操作">
       <button type="button" data-rail="#project" aria-label="01 計画敷地概要へ"><svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="rail-num">01</span><span class="rail-label">敷地</span></button>
@@ -4123,7 +4128,7 @@ if (typeof module!=='undefined') module.exports=SurveyProcedures;
 'use strict';
 (() => {
   const { municipality, parkingAllocation, parkingIds, extraConclusions, calculate, useDecision, evaluateForLocation, confirmations, UNIT_ERROR, unitError, designationIds, designationOptions, designationStatus, designationText, answerCategories, hasAnswer, isResolved, confirmationSummary, feedbackText, feedbackMailto, state4, state5, goDecision, applyVerdicts } = SurveyLogic;
-  const VERSION = '2.3.1';
+  const VERSION = '2.3.2';
   const byId = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const textField = (id, label, hint, wide = false) => ({id,label,hint,wide,type:'text'});
